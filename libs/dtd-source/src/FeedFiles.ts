@@ -65,7 +65,34 @@ function feedsIn(directory: string): string[] {
 
   feeds.sort((a, b) => a.sequence - b.sequence || a.path.localeCompare(b.path));
 
-  const lastRefresh = feeds.findLastIndex(feed => feed.refresh);
+  const ordered = fromOldest(feeds);
+  const lastRefresh = ordered.findLastIndex(feed => feed.refresh);
 
-  return feeds.slice(lastRefresh === -1 ? 0 : lastRefresh).map(feed => feed.path);
+  return ordered.slice(lastRefresh === -1 ? 0 : lastRefresh).map(feed => feed.path);
+}
+
+const SEQUENCE_CYCLE = 1000;
+
+/**
+ * The sequence number runs from 000 to 999 and then starts again, so after a
+ * wrap RJTTF003 is newer than RJTTC999 and a numeric sort puts it first. On the
+ * circle the numbers run round, the widest gap between two files in the
+ * directory is the stretch nobody has downloaded yet, and the oldest file is the
+ * one after it.
+ */
+function fromOldest(sorted: FeedFile[]): FeedFile[] {
+  let start = 0;
+  let widest = 0;
+
+  for (let i = 0; i < sorted.length; i++) {
+    const previous = sorted[(i + sorted.length - 1) % sorted.length].sequence;
+    const gap = (sorted[i].sequence - previous + SEQUENCE_CYCLE) % SEQUENCE_CYCLE;
+
+    if (gap > widest) {
+      widest = gap;
+      start = i;
+    }
+  }
+
+  return [...sorted.slice(start), ...sorted.slice(0, start)];
 }

@@ -67,11 +67,29 @@ describe("timetableFeeds", () => {
     expect(names(timetableFeeds([dir]))).to.deep.equal(["RJTTC919.ZIP", "RJTTC920.ZIP"]);
   });
 
-  it("orders by the sequence number rather than by its digits", () => {
-    const dir = give("RJTTF998.ZIP", "RJTTC999.ZIP", "RJTTC1000.ZIP", "RJTTC1001.ZIP");
+  it("follows the sequence number past 999, where it starts again at 000", () => {
+    const dir = give("RJTTF998.ZIP", "RJTTC999.ZIP", "RJTTC000.ZIP", "RJTTC001.ZIP");
 
     expect(names(timetableFeeds([dir])))
-      .to.deep.equal(["RJTTF998.ZIP", "RJTTC999.ZIP", "RJTTC1000.ZIP", "RJTTC1001.ZIP"]);
+      .to.deep.equal(["RJTTF998.ZIP", "RJTTC999.ZIP", "RJTTC000.ZIP", "RJTTC001.ZIP"]);
+  });
+
+  it("starts at the refresh after the wrap, not the one before it", () => {
+    const dir = give(
+      "RJTTF932.ZIP", "RJTTC933.ZIP",
+      "RJTTF995.ZIP", "RJTTC996.ZIP", "RJTTC999.ZIP",
+      "RJTTF003.ZIP", "RJTTC004.ZIP",
+      "RJTTF052.ZIP", "RJTTC053.ZIP", "RJTTC054.ZIP"
+    );
+
+    expect(names(timetableFeeds([dir]))).to.deep.equal(["RJTTF052.ZIP", "RJTTC053.ZIP", "RJTTC054.ZIP"]);
+  });
+
+  it("applies the incrementals either side of the wrap after their refresh", () => {
+    const dir = give("RJTTF900.ZIP", "RJTTF997.ZIP", "RJTTC998.ZIP", "RJTTC999.ZIP", "RJTTC000.ZIP");
+
+    expect(names(timetableFeeds([dir])))
+      .to.deep.equal(["RJTTF997.ZIP", "RJTTC998.ZIP", "RJTTC999.ZIP", "RJTTC000.ZIP"]);
   });
 
   it("keeps the sources in the order they were given", () => {

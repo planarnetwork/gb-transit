@@ -95,19 +95,10 @@ jobs:
 
       # There is no stored cursor: with no database to import into, the download
       # takes the most recent full refresh and the incrementals after it every
-      # time, so there is no state to get out of step with reality.
-      #
-      # The cache therefore saves nothing today - the download overwrites what
-      # it restores. It is here because the alternative to a cursor is deriving
-      # the set to fetch from what is already on disk, and that needs the disk
-      # to persist. Until a cursor reads this directory, it is carrying a cost
-      # for a later benefit.
-      - uses: actions/cache@v6
-        with:
-          path: data/feeds
-          key: dtd-feeds-${{ github.run_id }}
-          restore-keys: dtd-feeds-
-
+      # time, so there is no state to get out of step with reality. data/feeds
+      # starts empty for the same reason - the build reads every timetable feed
+      # in it, and a directory carried from night to night holds old cycles that
+      # only the sequence numbers tell apart.
       - name: Download the timetable
         run: |
           mkdir -p data/feeds
