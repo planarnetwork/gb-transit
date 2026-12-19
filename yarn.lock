@@ -2289,12 +2289,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caldate@npm:^2.1.0":
-  version: 2.1.0
-  resolution: "caldate@npm:2.1.0"
+"caldate@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "caldate@npm:3.0.0"
   dependencies:
     moment-timezone: "npm:^0.6.6"
-  checksum: 10c0/4bb5058bfd464454d31f7f53832f8664b11c55d88c062f68867909c0be14984d7c8ebea873b5332bfd8028ab0fdac512a22122aa77fae666165f1aeedc59d651
+  checksum: 10c0/f88f40b5e39998ffe3a1f5d48b9c7fea563ae0f49a62b64301a451bbd2a51b1ace4f744c3a0cc30ab15b188000ca3e2440df799dc3aea2a38b7b9d83e6a85f8c
   languageName: node
   linkType: hard
 
@@ -2509,12 +2509,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"date-chinese@npm:^2.2.0":
-  version: 2.2.1
-  resolution: "date-chinese@npm:2.2.1"
+"date-chinese@npm:^2.2.2":
+  version: 2.2.2
+  resolution: "date-chinese@npm:2.2.2"
   dependencies:
     astronomia: "npm:^4.3.0"
-  checksum: 10c0/72c03e547776b7c72e184450b187bc7781397f035ae1c620b9dfc265fb0f2a7c435f09d9254e647f9e512d12691c150dd82afdcc00b2f7a6919440d935483cca
+  checksum: 10c0/39d97c756dfefa01bdeb654a308b33ff77d7eadc97269ac47529c0afd29192987237d5a4f5c4fe3ae18f7888c7830e79eebcf60ebeecdfb80d34412a3454ccb4
   languageName: node
   linkType: hard
 
@@ -2525,34 +2525,34 @@ __metadata:
   languageName: node
   linkType: hard
 
-"date-holidays-parser@npm:^3.7.0":
-  version: 3.7.0
-  resolution: "date-holidays-parser@npm:3.7.0"
+"date-holidays-parser@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "date-holidays-parser@npm:4.0.1"
   dependencies:
     "@hnw/date-tibetan": "npm:^1.0.2"
     astronomia: "npm:^4.3.0"
-    caldate: "npm:^2.1.0"
+    caldate: "npm:^3.0.0"
     date-bengali-revised: "npm:^2.1.0"
-    date-chinese: "npm:^2.2.0"
+    date-chinese: "npm:^2.2.2"
     date-easter: "npm:^1.1.0"
     deepmerge: "npm:^4.3.1"
     jalaali-js: "npm:^2.0.1"
     moment-timezone: "npm:^0.6.6"
-  checksum: 10c0/3ed042eef00e3904b26a472f3359e55855342d6386f33758926af44546a59afc620f87b953efacc3d8fdc089f614b6d7fa67a0b78865654bef44ff3c34b23def
+  checksum: 10c0/9f7c8cffbe6b354e3af6d6a3f5275cc008771b35f25f0e059304850a9e4b9bf0260c3612e50e8ddc73913c161047e3ea3c8154d63ab7a44824fb11b68187951e
   languageName: node
   linkType: hard
 
-"date-holidays@npm:^3.27.0":
-  version: 3.40.1
-  resolution: "date-holidays@npm:3.40.1"
+"date-holidays@npm:^4.0.0":
+  version: 4.0.1
+  resolution: "date-holidays@npm:4.0.1"
   dependencies:
-    date-holidays-parser: "npm:^3.7.0"
+    caldate: "npm:^3.0.0"
+    date-holidays-parser: "npm:^4.0.1"
     js-yaml: "npm:^5.5.0"
     lodash: "npm:^4.18.1"
-    prepin: "npm:^1.0.3"
   bin:
-    holidays2json: scripts/holidays2json.cjs
-  checksum: 10c0/8866fcc3c0e0d4e5845e080e8eee74d107f5a4bc28531425bffc8030db8ccf565c103dfe97e6ed5a8610d9f113a6d98057ffc85cdcc6f741943341f15f397f86
+    holidays2json: scripts/holidays2json.js
+  checksum: 10c0/e5d233504f9dbff495071424d7323545cd662f6ddca12e0eeff012825c09a04a45cbc6b0243f11b155aaa342378a572b97cb10e4118741ef45ef024707fdce49
   languageName: node
   linkType: hard
 
@@ -3857,15 +3857,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prepin@npm:^1.0.3":
-  version: 1.0.3
-  resolution: "prepin@npm:1.0.3"
-  bin:
-    prepin: ./bin/prepin.js
-  checksum: 10c0/fecef4ee90499f26b7db532146f29612f47383b32965b5bab86b5dfde208cd6a1926edc7c6c1113b062f7c26e5d39cd6bd414721663b3d57aabe175cd58d14a5
-  languageName: node
-  linkType: hard
-
 "prismjs@npm:^1.30.0":
   version: 1.30.0
   resolution: "prismjs@npm:1.30.0"
@@ -4515,7 +4506,7 @@ __metadata:
     "@types/adm-zip": "npm:0.6.0"
     "@types/xml2js": "npm:^0.4.14"
     adm-zip: "npm:0.6.1"
-    date-holidays: "npm:^3.27.0"
+    date-holidays: "npm:^4.0.0"
     fflate: "npm:^0.8.3"
     proj4: "npm:2.22.0"
     typescript: "npm:7.0.2"
