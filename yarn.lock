@@ -2543,8 +2543,8 @@ __metadata:
   linkType: hard
 
 "date-holidays@npm:^3.27.0":
-  version: 3.39.2
-  resolution: "date-holidays@npm:3.39.2"
+  version: 3.40.1
+  resolution: "date-holidays@npm:3.40.1"
   dependencies:
     date-holidays-parser: "npm:^3.7.0"
     js-yaml: "npm:^5.5.0"
@@ -2552,7 +2552,7 @@ __metadata:
     prepin: "npm:^1.0.3"
   bin:
     holidays2json: scripts/holidays2json.cjs
-  checksum: 10c0/3847eec225f740419d9fc9ba6223441cbc7f72965e8290ca1c413d0af3b2b4758399c07bd9e4ab03bbb43614ce905d12d359a7bb10631d1efc77955d27fd6dc0
+  checksum: 10c0/8866fcc3c0e0d4e5845e080e8eee74d107f5a4bc28531425bffc8030db8ccf565c103dfe97e6ed5a8610d9f113a6d98057ffc85cdcc6f741943341f15f397f86
   languageName: node
   linkType: hard
 
