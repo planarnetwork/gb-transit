@@ -52,7 +52,7 @@ jobs:
       # No tags and no GitHub releases. A package release would become the
       # repository's latest release, and the site downloads its feed from
       # whichever release is.
-      - uses: changesets/action@v2.1.2
+      - uses: changesets/action@v2.2.0
         with:
           version-script: yarn changeset version
           publish-script: yarn release
