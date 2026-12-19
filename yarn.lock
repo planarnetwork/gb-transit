@@ -940,7 +940,7 @@ __metadata:
   resolution: "@gb-transit/knowledgebase-fare-group-permitted-stations@workspace:libs/knowledgebase-fare-group-permitted-stations"
   dependencies:
     "@types/sax": "npm:1.2.7"
-    sax: "npm:1.6.2"
+    sax: "npm:1.7.0"
     typescript: "npm:7.0.2"
   languageName: unknown
   linkType: soft
@@ -4148,10 +4148,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sax@npm:1.6.2":
-  version: 1.6.2
-  resolution: "sax@npm:1.6.2"
-  checksum: 10c0/3115882632c3fad7250173e59d6cad286ba31c57a3020d5938c0923539bb9c7156f3e4ee95a8186ad62ef78a897c4304435bb54ed15461b9c6c6154076b24d81
+"sax@npm:1.7.0":
+  version: 1.7.0
+  resolution: "sax@npm:1.7.0"
+  checksum: 10c0/96aaab7b7cefde341c51eeeb9cdbc9522ff7494734f3c44e5bff0696f9533e9cd1172ed34b06ad1704b8685e40d43601e4aefb237f639acb4742705441f105f0
   languageName: node
   linkType: hard
 
