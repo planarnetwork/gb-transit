@@ -26,7 +26,7 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "sax": "1.6.2"
+    "sax": "1.7.0"
   },
   "devDependencies": {
     "@types/sax": "1.2.7",
