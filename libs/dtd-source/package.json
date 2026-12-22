@@ -31,7 +31,7 @@
     "@gb-transit/gtfs": "workspace:^",
     "adm-zip": "0.6.1",
     "byline": "5.0.0",
-    "ssh2": "1.17.0",
+    "ssh2": "2.0.0",
     "temporal-polyfill": "1.0.9"
   },
   "devDependencies": {

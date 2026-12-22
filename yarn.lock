@@ -822,7 +822,7 @@ __metadata:
     "@types/ssh2": "npm:1.15.6"
     adm-zip: "npm:0.6.1"
     byline: "npm:5.0.0"
-    ssh2: "npm:1.17.0"
+    ssh2: "npm:2.0.0"
     temporal-polyfill: "npm:1.0.9"
     typescript: "npm:7.1.2"
   languageName: unknown
@@ -3531,7 +3531,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nan@npm:^2.19.0, nan@npm:^2.23.0":
+"nan@npm:^2.19.0, nan@npm:^2.30.0":
   version: 2.30.0
   resolution: "nan@npm:2.30.0"
   dependencies:
@@ -4333,20 +4333,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ssh2@npm:1.17.0":
-  version: 1.17.0
-  resolution: "ssh2@npm:1.17.0"
+"ssh2@npm:2.0.0":
+  version: 2.0.0
+  resolution: "ssh2@npm:2.0.0"
   dependencies:
     asn1: "npm:^0.2.6"
     bcrypt-pbkdf: "npm:^1.0.2"
     cpu-features: "npm:~0.0.10"
-    nan: "npm:^2.23.0"
+    nan: "npm:^2.30.0"
   dependenciesMeta:
     cpu-features:
       optional: true
     nan:
       optional: true
-  checksum: 10c0/637c1b7e8070fc8a3027f8abf771cd98419f56eaf3817171180e768004d4dea26c65fb3763294ed2f784429857f196c83c4f6889d2c31cc0e2648ea5ad730665
+  checksum: 10c0/12babd04b20870c7c67615b7fee57ee33f48c9ca4538c2c759ec1c888eb49384cbcc527dd759878fc0ce6239586db7800b81aca485ed5afefb74b0c9cffe3bbe
   languageName: node
   linkType: hard
 
