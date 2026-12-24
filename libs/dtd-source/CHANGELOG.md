@@ -1,5 +1,11 @@
 # @gb-transit/dtd-source
 
+## 1.5.1
+
+### Patch Changes
+
+- 5f8bb1a: Order a directory of timetable feeds across the sequence number's wrap from 999 to 000, so a build takes the newest full refresh rather than the last one before the wrap
+
 ## 1.5.0
 
 ### Minor Changes
