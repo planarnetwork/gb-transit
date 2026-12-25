@@ -235,7 +235,8 @@ export class TransXChangeStream extends Transform {
         ? this.getOperatingProfile(vehicle.OperatingProfile[0])
         : services[vehicle.ServiceRef[0]].OperatingProfile!,
       OperationalBlockNumber: vehicle.Operational?.[0]?.Block?.[0].BlockNumber?.[0],
-      TimingLinks: vehicle.VehicleJourneyTimingLink?.map(this.getVJLink)
+      TimingLinks: vehicle.VehicleJourneyTimingLink?.map(this.getVJLink),
+      DestinationDisplay: vehicle.DestinationDisplay?.[0]
     };
   }
 

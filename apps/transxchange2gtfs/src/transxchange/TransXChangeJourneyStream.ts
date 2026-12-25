@@ -116,7 +116,10 @@ export class TransXChangeJourneyStream extends Transform implements Skipped {
       return;
     }
 
-    const headsign = journeyPattern.DestinationDisplay || service.ServiceDestination;
+    const shortName = journeyPattern.Direction === "outbound"
+          ? service.ServiceDestination || service.Description
+          : service.ServiceOrigin || service.Description;
+    const headsign = vehicle.DestinationDisplay || journeyPattern.DestinationDisplay || shortName;
 
     // Preserve the original order of the timing links from the journey pattern
     const sections = journeyPattern.Sections.flatMap(s => schedule.JourneySections[s] || []);
@@ -149,9 +152,7 @@ export class TransXChangeJourneyStream extends Transform implements Skipped {
       const routeLinks = routeLinkIds.map(rl => schedule.RouteLinks[rl]);
       const trip = {
         id: this.tripId++,
-        shortName: journeyPattern.Direction === "outbound"
-          ? service.ServiceDestination || service.Description
-          : service.ServiceOrigin || service.Description,
+        shortName: shortName,
         direction: journeyPattern.Direction,
         headsign
       };

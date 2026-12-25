@@ -228,7 +228,8 @@ export interface VehicleJourney {
   DepartureTime: LocalTime,
   VehicleJourneyCode: string,
   OperationalBlockNumber?: string,
-  TimingLinks?: VJTimingLink[]
+  TimingLinks?: VJTimingLink[],
+  DestinationDisplay?: string
 }
 
 export interface OperatingProfile {
