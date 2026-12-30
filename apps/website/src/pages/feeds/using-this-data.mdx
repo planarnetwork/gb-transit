@@ -95,8 +95,8 @@ letters.
 **`route_id`** is the ATOC code, or a brand where an operator runs more than one — `LN` and `WM`
 for West Midlands Trains, `WEA` and `LIB` for Overground lines, `BAK` and `MET` for the
 Underground. Which brand a service belongs to is recovered from where it calls. A scheduled bus is
-suffixed `_BUS` and a rail replacement bus `_RRB`, so `AW` and `AW_RRB` are one operator in two
-modes.
+suffixed `_BUS`, a rail replacement bus `_RRB` and a ferry `_FERRY`, so `AW` and `AW_RRB` are one
+operator in two modes.
 
 An operator the software does not know about keeps a route of its own under its ATOC code rather
 than being collapsed into a catch-all, so its route id does not move when the operator list catches

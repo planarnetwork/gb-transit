@@ -309,6 +309,30 @@ describe("BuildFeed ordering", () => {
     expect(forwards.files["routes.txt"].length).to.equal(1);
   });
 
+  it("keeps an operator's trains and ferries on routes of their own, whichever is seen last", async () => {
+    const train = schedule(1, "C00001", "2024-01-01", "2024-02-01", "SE", ["TON", "SEV"]);
+    const ferry = schedule(2, "C00002", "2024-01-01", "2024-02-01", "SE", ["TON", "SEV"], RouteType.Ferry);
+
+    for (const schedules of [[train, ferry], [ferry, train]]) {
+      const {files} = await build(new FakeSource(schedules));
+
+      expect(files["routes.txt"].map(r => [r.route_id, r.route_type]))
+        .to.deep.equal([["SE", RouteType.Rail], ["SE_FERRY", RouteType.Ferry]]);
+    }
+  });
+
+  it("types a route by what most of its trips are, whichever is seen last", async () => {
+    const trains = ["C00001", "C00002"]
+      .map((tuid, i) => schedule(i + 1, tuid, "2024-01-01", "2024-02-01", "SE", ["TON", "SEV"]));
+    const metro = schedule(3, "C00003", "2024-01-01", "2024-02-01", "SE", ["TON", "SEV"], RouteType.Subway);
+
+    for (const schedules of [[...trains, metro], [metro, ...trains]]) {
+      const {files} = await build(new FakeSource(schedules));
+
+      expect(files["routes.txt"].map(r => [r.route_id, r.route_type])).to.deep.equal([["SE", RouteType.Rail]]);
+    }
+  });
+
   it("produces the same feed whatever order the source returns the schedules in", async () => {
     const forwards = await build(new FakeSource(feed()));
     const backwards = await build(new FakeSource(feed().reverse()));

@@ -87,6 +87,12 @@ describe("the route a schedule runs on", () => {
     expect(service("GW", ["PNZ", "PAD"], RouteType.ReplacementBus).routeId).to.equal("GW_RRB");
   });
 
+  it("separates a ferry from the trains", () => {
+    expect(service("LE", ["HPQ", "HVH"], RouteType.Ferry).routeId).to.equal("LE_FERRY");
+    expect(service("LE", ["HPQ", "HVH"], RouteType.Ferry).toRoute().route_type).to.equal(RouteType.Ferry);
+    expect(service("LE", ["HPQ", "MNG"]).routeId).to.equal("LE");
+  });
+
   it("is the same route however the schedule reached it", () => {
     const east = service("LO", ["SRA", "KNR", "RMD"]);
     const west = service("LO", ["RMD", "KNR", "SRA"]);

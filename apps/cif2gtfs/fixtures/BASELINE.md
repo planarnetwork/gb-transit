@@ -13,6 +13,14 @@ before committing it** - that is the whole value of the file being text.
 
 ---
 
+## A ferry is a route of its own
+
+`golden/routes.txt` renames two rows, `QC` to `QC_FERRY` and `QR` to `QR_FERRY`, and
+`golden/trips.txt` moves the trips on them in `route_id` alone. An operator's trains and ferries
+used to share a route, and whichever schedule arrived last gave it its type: on 30 December 2026
+every Transport for Wales and Greater Anglia train was published as a ferry. Ferries now take a
+suffix as buses do, on every operator, so the id does not depend on what else the operator runs.
+
 ## NT is Northern
 
 `golden/agency.txt` moves on one row, `NT`, in two columns: `agency_name` goes from `Northern Rail`

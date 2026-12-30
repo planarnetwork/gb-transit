@@ -10,7 +10,7 @@ import {excludeLinks, excludeServices, NO_EXCLUSIONS} from "../transform/Exclude
 import {createCalendar, ServiceIdIndex} from "../transform/CreateCalendar";
 import {ScheduleResults} from "./ScheduleBuilder";
 import {FileSchema, GTFSOutput, RowWriter} from "@gb-transit/gtfs-schema";
-import {CRS, FeedRow, FixedLink, Route, Stop, TIPLOC} from "@gb-transit/gtfs-schema";
+import {CRS, FeedRow, FixedLink, Route, RouteType, Stop, TIPLOC} from "@gb-transit/gtfs-schema";
 import {
   AGENCY, ATTRIBUTIONS, CALENDAR, CALENDAR_DATES, FEED_INFO, LINKS, ROUTES, SHAPES, STOPS,
   STOP_TIMES, TRANSFERS, TRIPS
@@ -478,30 +478,38 @@ function ascending(a: Value, b: Value): number {
  * The routes the schedules run on, keyed by their id.
  *
  * Every field of a Route but its type comes from the id, which the schedule
- * works out for itself, so schedules sharing an id describe the same route and
- * the last one to arrive can be kept.
+ * works out for itself, so schedules sharing an id describe the same route.
  *
- * The type is the exception: only buses take an id of their own, so an operator
- * running two other modes - trains and a ferry, say - has one id for both and
- * whichever schedule arrives last says what the route is. Unresolved.
+ * The type is the exception: buses and ferries take an id of their own, but
+ * trains and metro services share one, and Chiltern has a handful of the second
+ * among thousands of the first. The route is what most of its schedules are, so
+ * the order they arrive in does not decide it.
  *
  * Schedules with one call or none are skipped, because trips.txt skips them
  * too and a route nothing refers to would be a dangling row.
  */
 function chooseRoutes(schedules: Schedule[]): Map<string, Route> {
-  const chosen = new Map<string, Route>();
+  const byType = new Map<string, Map<RouteType, {route: Route, schedules: number}>>();
 
   for (const schedule of schedules) {
     if (schedule.stopTimes.length <= 1) {
       continue;
     }
 
-    const route = schedule.toRoute();
+    const types = byType.get(schedule.routeId) ?? new Map();
+    const seen = types.get(schedule.mode) ?? {route: schedule.toRoute(), schedules: 0};
 
-    chosen.set(route.route_id, route);
+    seen.schedules++;
+    types.set(schedule.mode, seen);
+    byType.set(schedule.routeId, types);
   }
 
-  return chosen;
+  return new Map([...byType].map(([id, types]) => {
+    const [most] = [...types.values()]
+      .sort((a, b) => b.schedules - a.schedules || a.route.route_type - b.route.route_type);
+
+    return [id, most.route];
+  }));
 }
 
 function canonical(row: object): string {

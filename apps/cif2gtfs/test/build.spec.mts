@@ -491,9 +491,9 @@ describe("a build that leaves out the services National Rail does not run", () =
   }, 60_000);
 
   it("drops the metro, bus and ship services", () => {
-    // MET and GRN are the tube and the Metro, QC and QR the ferries, EM_BUS and
+    // MET and GRN are the tube and the Metro, QC_FERRY and QR_FERRY the ferries, EM_BUS and
     // QR_BUS the scheduled buses.
-    expect(feed.routes).to.not.include.members(["MET", "GRN", "QC", "QR", "QR_BUS", "EM_BUS"]);
+    expect(feed.routes).to.not.include.members(["MET", "GRN", "QC_FERRY", "QR_FERRY", "QR_BUS", "EM_BUS"]);
   });
 
   it("keeps the replacement buses, which are National Rail's own", () => {
