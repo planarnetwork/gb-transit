@@ -1,5 +1,18 @@
 # dtd2mysql
 
+## 11.6.0
+
+### Minor Changes
+
+- ad8b64d: Give ferries a route of their own, suffixed `_FERRY`, so an operator's trains are no longer published as ferries or its ferries as trains. The route ids of ferry operators change with it: `QC` is now `QC_FERRY`
+
+### Patch Changes
+
+- Updated dependencies [5f8bb1a]
+- Updated dependencies [ad8b64d]
+  - @gb-transit/dtd-source@1.5.1
+  - @gb-transit/gtfs@3.9.0
+
 ## 11.5.0
 
 ### Minor Changes
