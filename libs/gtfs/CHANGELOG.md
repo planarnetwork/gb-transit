@@ -1,5 +1,11 @@
 # @gb-transit/gtfs
 
+## 3.9.0
+
+### Minor Changes
+
+- ad8b64d: Give ferries a route of their own, suffixed `_FERRY`, so an operator's trains are no longer published as ferries or its ferries as trains. The route ids of ferry operators change with it: `QC` is now `QC_FERRY`
+
 ## 3.8.1
 
 ### Patch Changes
