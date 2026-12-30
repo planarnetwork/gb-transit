@@ -158,11 +158,15 @@ export class Schedule implements OverlayRecord {
    * of its own. Replacement buses are separated from scheduled ones because a
    * passenger reads them differently: one is the timetable, the other is what
    * happens when the timetable fails.
+   *
+   * A ferry is a route of its own for the same reason: several train operators
+   * also list the sailings their trains connect with.
    */
   public get routeId(): string {
     switch (this.mode) {
       case RouteType.Bus: return `${this.bareRouteId}_BUS`;
       case RouteType.ReplacementBus: return `${this.bareRouteId}_RRB`;
+      case RouteType.Ferry: return `${this.bareRouteId}_FERRY`;
       default: return this.bareRouteId;
     }
   }
