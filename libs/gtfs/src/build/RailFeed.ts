@@ -66,7 +66,7 @@ export const SHAPES = fileSchema<ShapeRow>("shapes.txt", GTFS_COLUMNS["shapes.tx
 //
 // shape_id goes last, and the nightly counts the trips with no line by looking
 // at the last field of each row. Moving it would leave that gate passing every
-// build - see `Compare with the last release` in feed.yml.
+// build - see `Check the rail feeds` in feed.yml.
 export const TRIPS = fileSchema<TripRow>("trips.txt", [
   "route_id", "service_id", "trip_id", "trip_headsign", "trip_short_name", "direction_id",
   "wheelchair_accessible", "bikes_allowed", "shape_id"
