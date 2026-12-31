@@ -820,7 +820,7 @@ __metadata:
     "@types/adm-zip": "npm:0.6.0"
     "@types/byline": "npm:4.2.36"
     "@types/ssh2": "npm:1.15.6"
-    adm-zip: "npm:0.6.1"
+    adm-zip: "npm:0.7.1"
     byline: "npm:5.0.0"
     ssh2: "npm:2.0.0"
     temporal-polyfill: "npm:1.0.9"
@@ -2137,10 +2137,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"adm-zip@npm:*, adm-zip@npm:0.6.1":
+"adm-zip@npm:*":
   version: 0.6.1
   resolution: "adm-zip@npm:0.6.1"
   checksum: 10c0/78233c6fbfd418dd605ef3c4c6a656406a49f81f716f2850d565f5e55915f18b99f4fdaf15436d77c73536da0915eeca33adab8055872a983b0ac7d07664cd25
+  languageName: node
+  linkType: hard
+
+"adm-zip@npm:0.7.1":
+  version: 0.7.1
+  resolution: "adm-zip@npm:0.7.1"
+  checksum: 10c0/65a94e0d4180c8d8c580e2e9af2d85bf7b2722dfcc94fd6c515f5800c9fe782d11c953a6a83c538c6e310d39a07cc97db9e51c5ddd78b83fa0948d226097551e
   languageName: node
   linkType: hard
 
@@ -2707,7 +2714,7 @@ __metadata:
     "@types/adm-zip": "npm:0.6.0"
     "@types/byline": "npm:4.2.36"
     "@types/pg": "npm:8.23.1"
-    adm-zip: "npm:0.6.1"
+    adm-zip: "npm:0.7.1"
     byline: "npm:5.0.0"
     kysely: "npm:0.29.10"
     memoized-class-decorator: "npm:1.6.1"
@@ -4488,7 +4495,7 @@ __metadata:
     "@js-joda/core": "npm:^6.0.1"
     "@types/adm-zip": "npm:0.6.0"
     "@types/xml2js": "npm:^0.4.14"
-    adm-zip: "npm:0.6.1"
+    adm-zip: "npm:0.7.1"
     date-holidays: "npm:^4.0.0"
     fflate: "npm:^0.8.3"
     proj4: "npm:2.22.0"
