@@ -46,7 +46,7 @@
     "@gb-transit/gtfs": "workspace:^",
     "@gb-transit/gtfs-loader": "workspace:^",
     "@gb-transit/gtfs-output": "workspace:^",
-    "adm-zip": "0.7.1",
+    "adm-zip": "0.7.2",
     "byline": "5.0.0",
     "kysely": "0.29.10",
     "memoized-class-decorator": "1.6.1",
