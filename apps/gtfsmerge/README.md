@@ -14,6 +14,7 @@ gtfsmerge merges multiple GTFS feeds into a single one.
 - A call at a platform becomes a call at the station above it
 - A `transfer_type` 4 coupling is carried through, pointing at the renumbered trips
 - Routes can be removed based on their type (bus, rail, etc)
+- The times of every feed can be moved into one time zone
 - Fares files are not processed. Please raise an issue if you would like this feature
 
 ## Installation
@@ -53,6 +54,36 @@ say otherwise. A GB rail feed from [`cif2gtfs`](../cif2gtfs) and a GB bus feed f
 any reconciliation. Feeds that disagree about what an id means have to be reconciled before they get
 here.
 
+## Time zones
+
+A GTFS time is local to the agency's zone, and a feed has one zone for all its agencies. Merging
+feeds from different zones does not change that by itself: each agency keeps its own
+`agency_timezone` and every time is copied as written, so the merged feed breaks the specification
+(the validator reports `inconsistent_agency_timezone`) and a planner which reads one zone for the
+feed shows some of it hours out. The merge warns, naming the zones. Agencies with the same `agency_id` collapse
+onto the first one, which loses the other zone altogether.
+
+`--timezone` writes every feed in one zone before merging them:
+
+```
+gtfsmerge --timezone UTC gb.zip de.zip europe.zip
+```
+
+Every trip is at every stop at the same instant as before. `agency_timezone` becomes the zone given,
+and `stop_timezone` says which zone each stop was in, so local times can still be shown; a stop
+in several feeds takes the first one any of them gives. The times of a feed already in the zone are
+not touched. A feed whose agencies are in different zones is an error.
+
+Where a clock change moves a service's times by one amount on some days and another on others, the
+service is split and its trips written once for each, so a feed running through a clock change can
+come out considerably bigger. A trip whose first time would be before midnight moves to the service
+day before, with times past 24:00. What is done with each column, and what cannot be converted, is
+in [`@gb-transit/gtfs-timezone`](../../libs/gtfs-timezone/README.md).
+
+`--date-filter` applies to the dates as each feed wrote them, before they move, so a service can
+end up a day before the cutoff. Each feed being converted is read once more, to find when its trips
+start.
+
 Routes can be removed based on their type:
 
 ```
@@ -81,6 +112,9 @@ A whole feed is held in memory while it is merged, so `bin/gtfsmerge.sh` runs no
 `--max-old-space-size=8000`. `stop_times.txt` is the only file that has to be buffered, and only
 because the stop times cannot be renumbered until the trips have been — a two pass read would remove
 the largest allocation in the tool.
+
+`--timezone` adds one number for each trip of the feed being converted, and a copy of each trip it
+splits. Calls are still streamed.
 
 ## Contributing
 

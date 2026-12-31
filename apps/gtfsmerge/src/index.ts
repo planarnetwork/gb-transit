@@ -31,6 +31,7 @@ async function main(argv: string[]): Promise<void> {
       : option(argv, "date-filter") ?? toGTFSDate(new Date()),
     removeRouteTypes: (option(argv, "remove-route-types") ?? "").split(",").filter(t => t !== ""),
     shapes: !argv.includes("--no-shapes"),
+    timezone: option(argv, "timezone"),
     rulerLatitude: option(argv, "ruler-latitude") === undefined
       ? undefined
       : Number(option(argv, "ruler-latitude")),
@@ -43,7 +44,8 @@ async function main(argv: string[]): Promise<void> {
  */
 function positionalArgs(argv: string[]): string[] {
   const takesValue = new Set([
-    "--transfer-distance", "--remove-route-types", "--ruler-latitude", "--tmp", "--date-filter"
+    "--transfer-distance", "--remove-route-types", "--ruler-latitude", "--tmp", "--date-filter",
+    "--timezone"
   ]);
   const flags = new Set([
     "--help", "--no-extra-transfers", "--no-date-filter", "--no-shapes"

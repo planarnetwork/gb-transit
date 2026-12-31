@@ -23,7 +23,8 @@ export class Container {
     transferDistance: number,
     removeRoutes: string[],
     latitude: number = DEFAULT_LATITUDE,
-    shapes = true
+    shapes = true,
+    timezone?: string
   ): MergeCommand {
     const removeRouteIndex = removeRoutes.reduce((index, routeType) => {
       index[Number(routeType) as RouteType] = true;
@@ -38,10 +39,12 @@ export class Container {
         new CheapRuler(latitude),
         shapes,
         transferDistance,
-        removeRouteIndex
+        removeRouteIndex,
+        timezone !== undefined
       ),
       tempFolder,
-      shapes
+      shapes,
+      timezone
     );
   }
 

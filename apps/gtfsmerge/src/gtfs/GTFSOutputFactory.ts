@@ -30,7 +30,8 @@ export class GTFSOutputFactory {
     private readonly ruler: CheapRuler,
     private readonly shapes: boolean,
     private readonly transferDistance: number,
-    private readonly removeRouteTypes: RouteTypeIndex
+    private readonly removeRouteTypes: RouteTypeIndex,
+    private readonly keepStopTimezones = false
   ) {}
 
   /**
@@ -84,7 +85,9 @@ export class GTFSOutputFactory {
 
     return new GTFSOutput(
       new CalendarMerger(calendar, calendarDates, this.calendarFactory, new MemoizedSequence()),
-      new StopsAndTransfersMerger(stops, transfers, this.ruler, this.transferDistance),
+      new StopsAndTransfersMerger(
+        stops, transfers, this.ruler, this.transferDistance, this.keepStopTimezones
+      ),
       new StopTimesMerger(stopTimes),
       new TripsMerger(trips, new Sequence(), new Sequence(), new Sequence()),
       new GenericMerger(agency),

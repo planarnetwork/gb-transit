@@ -1,4 +1,5 @@
 import {workingDirectory} from "@gb-transit/gtfs-output";
+import {canonicalTimezone} from "@gb-transit/gtfs-timezone";
 import {Container, DEFAULT_LATITUDE} from "./Container";
 import {toGTFSDate} from "./gtfs/calendar/gtfsDateUtils";
 
@@ -22,6 +23,11 @@ export interface MergeOptions {
    * maps is carrying half a feed for nothing.
    */
   readonly shapes?: boolean;
+  /**
+   * A time zone name, such as `UTC`, to write every feed's times in before merging them.
+   * Undefined merges the times as each feed wrote them.
+   */
+  readonly timezone?: string;
   /** The latitude the distance approximation is calibrated at. */
   readonly rulerLatitude?: number;
   /**
@@ -45,6 +51,7 @@ export async function merge(options: MergeOptions): Promise<void> {
     filterDatesBefore,
     removeRouteTypes = [],
     shapes = true,
+    timezone,
     rulerLatitude = DEFAULT_LATITUDE,
     tmp = workingDirectory(output)
   } = options;
@@ -53,8 +60,10 @@ export async function merge(options: MergeOptions): Promise<void> {
     throw new Error("No input feeds given.");
   }
 
+  const zone = timezone === undefined ? undefined : canonicalTimezone(timezone);
+
   await new Container()
-    .getMergeCommand(tmp, transferDistance, [...removeRouteTypes], rulerLatitude, shapes)
+    .getMergeCommand(tmp, transferDistance, [...removeRouteTypes], rulerLatitude, shapes, zone)
     .run([...inputs], output, filterDatesBefore);
 }
 

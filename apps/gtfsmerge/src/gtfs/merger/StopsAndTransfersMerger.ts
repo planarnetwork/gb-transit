@@ -44,11 +44,20 @@ export class StopsAndTransfersMerger {
    */
   private readonly parents: ParentStops = {};
 
+  /** The row of each stop that will be written, where a later one may have its zone to give. */
+  private readonly firstRows = new Map<StopID, StopRow>();
+
+  /**
+   * @param keepStopTimezones whether a stop takes the stop_timezone of a later feed's row where
+   *        the row written has none, which is what says its local time once feeds have been
+   *        moved to one zone
+   */
   constructor(
     private readonly stops: RowWriter<StopRow>,
     private readonly transfers: RowWriter<TransferRow>,
     private readonly ruler: CheapRuler,
-    private readonly transferDistance: number
+    private readonly transferDistance: number,
+    private readonly keepStopTimezones = false
   ) {}
 
   /**
@@ -128,6 +137,17 @@ export class StopsAndTransfersMerger {
       // stops on either side of a road, or two platforms of one interchange, are
       // one place to a rider.
       this.published.push(stop);
+
+      if (this.keepStopTimezones) {
+        const first = this.firstRows.get(stop.stop_id);
+
+        if (first === undefined) {
+          this.firstRows.set(stop.stop_id, stop);
+        }
+        else {
+          first.stop_timezone ||= stop.stop_timezone;
+        }
+      }
 
       const code = stop.stop_code;
 

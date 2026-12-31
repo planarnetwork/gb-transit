@@ -430,6 +430,18 @@
     "parseDuration",
     "toYYYYMMDD"
   ],
+  "gtfs-timezone": [
+    "Conversion",
+    "ConvertOptions",
+    "StopTimeWriter",
+    "TimedRow",
+    "TimezoneFeed",
+    "TripTimes",
+    "canonicalTimezone",
+    "convertTimezone",
+    "feedTimezone",
+    "sameTimezone"
+  ],
   "knowledgebase-fare-group-permitted-stations": [
     "CRS",
     "NLC",

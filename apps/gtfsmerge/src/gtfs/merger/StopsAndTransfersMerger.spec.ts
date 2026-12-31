@@ -183,4 +183,18 @@ describe("StopsAndTransfersMerger", () => {
     expect(transfers.rows).to.deep.equal([]);
   });
 
+  it("takes a stop_timezone from a later feed where the row written has none", async () => {
+    const stops = collect<StopRow>();
+    const keeping = new StopsAndTransfersMerger(stops, collect<TransferRow>(), new CheapRuler(54), 0, true);
+    const zoned = (zone: string | null): StopRow => ({...stop("shared", 51.5, -0.1), stop_timezone: zone});
+
+    for (const zone of [null, "Europe/London", "Europe/Paris"]) {
+      await keeping.write([zoned(zone)], [], {}, {shared: true}, {});
+    }
+
+    await keeping.end();
+
+    expect(stops.rows[0].stop_timezone).to.equal("Europe/London");
+  });
+
 });

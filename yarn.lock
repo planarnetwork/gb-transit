@@ -923,6 +923,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@gb-transit/gtfs-timezone@workspace:^, @gb-transit/gtfs-timezone@workspace:libs/gtfs-timezone":
+  version: 0.0.0-use.local
+  resolution: "@gb-transit/gtfs-timezone@workspace:libs/gtfs-timezone"
+  dependencies:
+    "@gb-transit/gtfs-schema": "workspace:^"
+    temporal-polyfill: "npm:1.0.9"
+    typescript: "npm:7.1.2"
+  languageName: unknown
+  linkType: soft
+
 "@gb-transit/gtfs@workspace:^, @gb-transit/gtfs@workspace:libs/gtfs":
   version: 0.0.0-use.local
   resolution: "@gb-transit/gtfs@workspace:libs/gtfs"
@@ -3050,6 +3060,7 @@ __metadata:
     "@gb-transit/gtfs-loader": "workspace:^"
     "@gb-transit/gtfs-output": "workspace:^"
     "@gb-transit/gtfs-schema": "workspace:^"
+    "@gb-transit/gtfs-timezone": "workspace:^"
     cheap-ruler: "npm:4.1.1"
     fflate: "npm:^0.8.3"
     typescript: "npm:7.1.2"
