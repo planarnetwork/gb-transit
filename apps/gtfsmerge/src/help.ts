@@ -17,6 +17,12 @@ Options:
   --date-filter <YYYYMMDD>    Drop anything that finished before this date
                               rather than before today. For a reproducible
                               merge, which is what the tests want.
+  --timezone <zone>           Write the times of every feed in this zone before
+                              merging, e.g. UTC or Europe/Paris. Services which
+                              a clock change would move by two amounts are split,
+                              and stop_timezone keeps each stop's own zone. By
+                              default times are merged as each feed wrote them,
+                              which is only right where the feeds share a zone.
   --remove-route-types <list> Comma separated GTFS route types to drop, e.g. 3,4.
   --no-shapes                 Leave out shapes.txt and the shape_id naming it. A
                               shape is the line drawn on a map and nothing a

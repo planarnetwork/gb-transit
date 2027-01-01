@@ -1,4 +1,4 @@
-import {describe, it, expect, beforeAll} from "vitest";
+import {describe, it, expect, beforeAll, vi} from "vitest";
 import * as fs from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -457,6 +457,133 @@ describe("columns a feed carries that the merge does not declare", () => {
 
     expect(fromB.length).to.be.greaterThan(0);
     expect(fromB.every(t => t.vehicle_note === undefined)).to.equal(true);
+  });
+
+});
+
+/**
+ * Fixture a, in London, beside fixture b moved to Paris, merged in UTC. Their calendars run
+ * through both clock changes of 2026, so services split.
+ */
+describe("merging in another time zone", () => {
+
+  const golden = path.join(fixtures, "..", "timezone", "golden");
+  let merged: string;
+  let sources: string[];
+  let rows: Awaited<ReturnType<typeof loadGTFS<FeedFileName>>>;
+
+  beforeAll(async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gtfsmerge-timezone"));
+    const paris = path.join(dir, "b");
+
+    fs.cpSync(path.join(fixtures, "b"), paris, {recursive: true});
+
+    const agencies = fs.readFileSync(path.join(paris, "agency.txt"), "utf8");
+
+    fs.writeFileSync(path.join(paris, "agency.txt"), agencies.replaceAll("Europe/London", "Europe/Paris"));
+
+    const entries: Record<string, Uint8Array> = {};
+
+    for (const file of fs.readdirSync(paris).filter(f => f.endsWith(".txt"))) {
+      entries[file] = strToU8(fs.readFileSync(path.join(paris, file), "utf8"));
+    }
+
+    sources = [inputs[0], path.join(dir, "b.zip")];
+    fs.writeFileSync(sources[1], zipSync(entries));
+    merged = path.join(dir, "merged");
+
+    await merge({
+      inputs: sources, output: merged, filterDatesBefore: TODAY, timezone: "UTC", tmp: path.join(dir, "work")
+    });
+
+    if (process.env.UPDATE_GOLDEN) {
+      fs.rmSync(golden, {recursive: true, force: true});
+      fs.cpSync(merged, golden, {recursive: true});
+    }
+
+    const output: Record<string, Uint8Array> = {};
+
+    for (const file of fs.readdirSync(merged)) {
+      output[file] = strToU8(fs.readFileSync(path.join(merged, file), "utf8"));
+    }
+
+    rows = await loadGTFS(zipSync(output), {raw: true});
+  }, 60_000);
+
+  it("produces the golden files", () => {
+    expect(fs.readdirSync(merged).sort()).to.deep.equal(fs.readdirSync(golden).sort());
+
+    for (const file of fs.readdirSync(golden)) {
+      expect(fs.readFileSync(path.join(merged, file), "utf8"), file)
+        .to.equal(fs.readFileSync(path.join(golden, file), "utf8"));
+    }
+  });
+
+  it("writes every agency in the target zone and every stop with its own", () => {
+    expect(new Set((rows["agency.txt"] ?? []).map(a => a.agency_timezone))).to.deep.equal(new Set(["UTC"]));
+
+    const zones = new Map((rows["stops.txt"] ?? []).map(s => [s.stop_id, s.stop_timezone]));
+
+    expect(zones.get("9100BUSSTOP")).to.equal("Europe/Paris");
+    expect(zones.get("910GALPHA")).to.equal("Europe/London");
+    expect([...zones.values()].filter(zone => !zone)).to.deep.equal([]);
+  });
+
+  it("resolves every trip's service, and the coupling", () => {
+    const services = new Set([
+      ...(rows["calendar.txt"] ?? []).map(c => String(c.service_id)),
+      ...(rows["calendar_dates.txt"] ?? []).map(c => String(c.service_id))
+    ]);
+    const trips = new Set((rows["trips.txt"] ?? []).map(t => t.trip_id));
+
+    for (const trip of rows["trips.txt"] ?? []) {
+      expect(services.has(String(trip.service_id))).to.equal(true);
+    }
+
+    for (const transfer of (rows["transfers.txt"] ?? []).filter(t => t.from_trip_id)) {
+      expect(trips.has(transfer.from_trip_id!) && trips.has(transfer.to_trip_id!)).to.equal(true);
+    }
+  });
+
+  it("changes nothing, byte for byte, for feeds already in the zone", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gtfsmerge-london"));
+    const output = path.join(dir, "merged");
+
+    await merge({
+      inputs, output, filterDatesBefore: TODAY, timezone: "Europe/London", tmp: path.join(dir, "work")
+    });
+
+    for (const file of fs.readdirSync(path.join(fixtures, "golden"))) {
+      expect(fs.readFileSync(path.join(output, file), "utf8"), file)
+        .to.equal(fs.readFileSync(path.join(fixtures, "golden", file), "utf8"));
+    }
+  }, 60_000);
+
+  it("warns of feeds in different zones merged without one, and not otherwise", async () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const zoneWarnings = async (feeds: string[], timezone?: string) => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gtfsmerge-warn"));
+
+      warned.mockClear();
+      await merge({
+        inputs: feeds, output: path.join(dir, "merged"), filterDatesBefore: TODAY, timezone,
+        tmp: path.join(dir, "work")
+      });
+
+      return warned.mock.calls.map(String).filter(message => message.includes("time zones"));
+    };
+
+    const [warning] = await zoneWarnings(sources);
+
+    expect(warning).to.include("(Europe/London, Europe/Paris)").and.include("--timezone");
+    expect(await zoneWarnings(inputs)).to.deep.equal([]);
+    expect(await zoneWarnings(sources, "UTC")).to.deep.equal([]);
+    warned.mockRestore();
+  }, 60_000);
+
+  it("refuses a zone nobody has heard of before reading a feed", async () => {
+    await expect(merge({inputs: ["none.zip"], output: "none", timezone: "Europe/Atlantis"}))
+      .rejects.toThrow("Unknown time zone");
   });
 
 });

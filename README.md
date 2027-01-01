@@ -117,6 +117,7 @@ README describing what it is for and how to use it.
 | [`libs/gtfs`](libs/gtfs/README.md) | `@gb-transit/gtfs` | GTFS entities, the transit model, the transforms and the build |
 | [`libs/gtfs-output`](libs/gtfs-output/README.md) | `@gb-transit/gtfs-output` | Writers: a directory of text files, or a zip |
 | [`libs/gtfs-loader`](libs/gtfs-loader/README.md) | `@gb-transit/gtfs-loader` | The reader: a GTFS zip, stream or response, as a timetable or as its rows |
+| [`libs/gtfs-timezone`](libs/gtfs-timezone/README.md) | `@gb-transit/gtfs-timezone` | Change the time zone a feed's times are written in |
 | [`libs/naptan`](libs/naptan/README.md) | `@gb-transit/naptan` | Download, cache and read the NaPTAN national stop dataset |
 | [`libs/enrich-naptan`](libs/enrich-naptan/README.md) | `@gb-transit/enrich-naptan` | Station coordinates and names from NaPTAN |
 | [`libs/enrich-knowledgebase-stations`](libs/enrich-knowledgebase-stations/README.md) | `@gb-transit/enrich-knowledgebase-stations` | Station accessibility from the National Rail Enquiries Knowledgebase |

@@ -5,6 +5,7 @@ import {
 } from "@gb-transit/gtfs-schema";
 import {readFeed} from "@gb-transit/gtfs-loader";
 import type {ReadFeedOptions} from "@gb-transit/gtfs-loader";
+import {TripTimes} from "@gb-transit/gtfs-timezone";
 import * as fs from "fs";
 
 /**
@@ -295,6 +296,24 @@ export function streamOf(
       ...(shapes ? {"shapes.txt": (row: ShapeRow) => rows.shape(row)} : {})
     }, {extraColumns});
   };
+}
+
+/**
+ * The times of each trip, in a pass of their own, for a feed changing time zone: which day a trip
+ * ends up on has to be known before its service is written. Reads the calls `streamOf` does.
+ */
+export async function tripTimesOf(file: string): Promise<TripTimes> {
+  const times = new TripTimes();
+
+  await readFeed(fs.createReadStream(file), {
+    "stop_times.txt": row => {
+      if (row.departure_time && row.arrival_time) {
+        times.add(row);
+      }
+    }
+  });
+
+  return times;
 }
 
 /**

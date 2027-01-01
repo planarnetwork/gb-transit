@@ -1,0 +1,45 @@
+{
+  "name": "@gb-transit/gtfs-timezone",
+  "version": "0.0.0",
+  "description": "Change the time zone a GTFS feed's times are written in",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/planarnetwork/gb-transit.git",
+    "directory": "libs/gtfs-timezone"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "keywords": [
+    "gtfs",
+    "timetable",
+    "timezone",
+    "transit"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@gb-transit/gtfs-schema": "workspace:^"
+  },
+  "devDependencies": {
+    "temporal-polyfill": "1.0.9",
+    "typescript": "7.1.2"
+  }
+}

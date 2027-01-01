@@ -19,6 +19,9 @@
     },
     {
       "path": "../../libs/gtfs-output"
+    },
+    {
+      "path": "../../libs/gtfs-timezone"
     }
   ],
   "exclude": [

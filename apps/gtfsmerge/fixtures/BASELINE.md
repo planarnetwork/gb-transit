@@ -227,3 +227,24 @@ The rows are written by `end` rather than by `write`, because a code can be
 shared across feeds and the answer is not known until the last of them has been
 read. That holds every published stop until then: 321,275 of them, on the order
 of 100MB against a merge that peaks at 3GB.
+
+## A merge can move its feeds to one time zone
+
+`fixtures/timezone/golden` is new, and `fixtures/tiny/golden` has not moved: it is
+what `--timezone UTC` makes of the tiny feeds with `b` moved to `Europe/Paris`
+(the test edits its `agency.txt`).
+
+What to check it against:
+
+- Both agencies are in `UTC`, and every stop says which zone it was in. A stop
+  both feeds describe keeps the first feed's, `Europe/London`.
+- The weekday service of both feeds runs through the clock change of 25 October
+  2026, so it is two services, before and after, and its trips are written twice.
+  London moves an hour in the first and not at all in the second, Paris two hours
+  and then one. After the change the two feeds' calendars are still identical and
+  still collapse onto one.
+- The coupling and the frequency are written for both copies of their trips.
+- The September replacement bus is wholly in summer time, so it is not split.
+- `calendar.txt` starts at the date filter, 1 June, on the split services: the
+  days before it would need other times.
+

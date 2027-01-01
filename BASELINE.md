@@ -154,3 +154,7 @@ may be among the excluded — and `check-validation.mjs` reports a count under t
 than failing on it, which is the moment to tighten this file. A baseline of its own rather than a
 shared one, for the reason the passing points feed has its own: a shared baseline accepts in one
 feed what only happens in another, which is not a gate.
+
+**`type-surface.json` gains `gtfs-timezone`**, a new library which changes the time zone a feed's
+times are written in: `convertTimezone`, `TripTimes`, the three checks on zone names and the types
+they take. Nothing else in the surface moved.
