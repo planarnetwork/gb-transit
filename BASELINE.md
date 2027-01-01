@@ -12,6 +12,11 @@ entry here does not excuse a golden feed moving, and an entry there does not exc
 
 ## The type surface
 
+**`type-surface.json` gains the transfer hours functions** in `gtfs-loader`: `getTransferHours`,
+`setOffTime`, `lastSetOffTime`, `isOpenAllDay`, `walkArrival`, `walkDeparture` and the
+`TransferHours` they work with. Additions only: they are the one place the planners take the rule for
+when a transfer with opening hours is walked.
+
 **`type-surface.json` gains `isTransferOpen`** in `gtfs-loader`: whether a transfer's dates and days
 of the week allow it on a date. An addition only; `Transfer` also gains three optional fields, which
 this snapshot does not record.

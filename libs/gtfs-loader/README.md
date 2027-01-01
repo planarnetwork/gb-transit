@@ -62,6 +62,11 @@ const line = feed.shapes[feed.trips[0].shapeId!];
 A transfer may be limited to some dates and days of the week, which `isTransferOpen(transfer, date)`
 answers for a date such as `20270109`.
 
+A planner sets off on one with `setOffTime(hours, ready)`, over the hours `getTransferHours(transfer,
+date)` gives: when the passenger is ready if the transfer is open then, or else when it next opens,
+that day or the next. After midnight it must be open on the next date too. The times a journey lists
+leave out interchange times: `walkArrival` and `walkDeparture` are for someone walking straight on.
+
 `shapes` is empty for a feed with no `shapes.txt`, and `shapeId` is undefined on a trip that names
 none, so a caller drawing lines has to handle both. The points carry latitude and longitude only —
 a caller needing `shape_dist_traveled` wants `{raw: true}`, which reads every column a file has.
