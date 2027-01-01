@@ -1,4 +1,4 @@
-import type { AgencyIndex, Area, AreaIndex, CalendarIndex, DateIndex, DayOfWeek, Interchange, RouteIndex, ShapeIndex, ShapePoint, StopIndex, TransfersByOrigin, Trip, TripLink } from "./GTFS.js";
+import type { AgencyIndex, Area, AreaIndex, CalendarIndex, DateIndex, DayOfWeek, Interchange, RouteIndex, ShapeIndex, ShapePoint, StopIndex, Transfer, TransfersByOrigin, Trip, TripLink } from "./GTFS.js";
 import type { EntityType } from "./EntityType.js";
 import type { Row } from "./CSVParser.js";
 import type { FeedInfo, GTFSFeed } from "./GTFSLoader.js";
@@ -10,6 +10,9 @@ import { linkShapes } from "./LinkedTrips.js";
 const NO_DAYS: Record<DayOfWeek, boolean> = {
   0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: false
 };
+
+/** The columns of the days of the week, Sunday first as DayOfWeek numbers them */
+const DAY_COLUMNS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
 /**
  * Assembles a feed from the rows of its files, whatever delivered them.
@@ -181,10 +184,6 @@ export class FeedBuilder {
   }
 
   /**
-   * A footpath from a stop back to itself is not a walk between places, it is how long changing
-   * vehicles there takes.
-   */
-  /**
    * A transfer's minimum time in seconds, refusing one that is not a number.
    *
    * The same call the times make: a feed that says something unreadable is told so, rather than
@@ -200,6 +199,10 @@ export class FeedBuilder {
     return seconds;
   }
 
+  /**
+   * A footpath from a stop back to itself is not a walk between places, it is how long changing
+   * vehicles there takes.
+   */
   private footpath(row: Row, duration: number, startTime: number, endTime: number): void {
     const origin = this.intern(row.from_stop_id as string);
     const destination = this.intern(row.to_stop_id as string);
@@ -211,9 +214,48 @@ export class FeedBuilder {
       const transfers = this.transfers[origin] ?? [];
       const mode = row.mode === undefined ? undefined : this.intern(row.mode);
 
-      transfers.push({ origin, destination, duration, startTime, endTime, mode });
+      const transfer: Transfer = { origin, destination, duration, startTime, endTime, mode };
+
+      // left off altogether where the row gives none, which is what says there is no limit
+      if (row.start_date !== undefined) {
+        transfer.startDate = this.date(row.start_date);
+      }
+
+      if (row.end_date !== undefined) {
+        transfer.endDate = this.date(row.end_date);
+      }
+
+      if (DAY_COLUMNS.some(column => row[column] !== undefined)) {
+        transfer.days = this.days(row);
+      }
+
+      transfers.push(transfer);
       this.transfers[origin] = transfers;
     }
+  }
+
+  /**
+   * A transfer's date, written either as GTFS writes dates or with dashes between its parts.
+   */
+  private date(value: string): number {
+    if (!/^(\d{8}|\d{4}-\d{2}-\d{2})$/.test(value)) {
+      throw new Error(`Unable to read the transfer date: ${value}`);
+    }
+
+    return Number(value.replaceAll("-", ""));
+  }
+
+  /** A day with no 1 against it is one not run on, in calendar.txt and transfers.txt alike */
+  private days(row: Row): Record<DayOfWeek, boolean> {
+    return {
+      0: row.sunday === "1",
+      1: row.monday === "1",
+      2: row.tuesday === "1",
+      3: row.wednesday === "1",
+      4: row.thursday === "1",
+      5: row.friday === "1",
+      6: row.saturday === "1"
+    };
   }
 
   private addCalendar(row: Row): void {
@@ -221,15 +263,7 @@ export class FeedBuilder {
       serviceId: row.service_id as string,
       startDate: +(row.start_date as string),
       endDate: +(row.end_date as string),
-      days: {
-        0: row.sunday === "1",
-        1: row.monday === "1",
-        2: row.tuesday === "1",
-        3: row.wednesday === "1",
-        4: row.thursday === "1",
-        5: row.friday === "1",
-        6: row.saturday === "1"
-      },
+      days: this.days(row),
       include: {},
       exclude: {}
     };

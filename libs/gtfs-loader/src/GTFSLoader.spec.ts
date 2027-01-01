@@ -94,6 +94,19 @@ describe("loadGTFS", () => {
     expect(feed.interchange.B).to.equal(undefined);
   });
 
+  it("reads the dates and days of a transfer", async () => {
+    const feed = await loadGTFS(feedZip({
+      ...FEED,
+      "transfers.txt":
+        "from_stop_id,to_stop_id,start_date,end_date,monday,tuesday,wednesday,thursday,friday,saturday,sunday\n"
+        + "A,B,2025-03-01,2025-03-31,0,0,0,0,0,1,1\n"
+    }));
+    const [transfer] = feed.transfers.A;
+
+    expect([transfer.startDate, transfer.endDate]).to.deep.equal([20250301, 20250331]);
+    expect(Object.values(transfer.days!)).to.deep.equal([true, false, false, false, false, false, true]);
+  });
+
   it("ignores transfers that are forbidden or need re-boarding", async () => {
     const feed = await loadGTFS(feedZip({
       ...FEED,
