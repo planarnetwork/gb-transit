@@ -1,5 +1,19 @@
 # gtfsmerge
 
+## 4.5.0
+
+### Minor Changes
+
+- e2ce956: `--timezone <zone>`, and `timezone` in the API, write the times of every feed in one zone before
+  merging them.
+
+### Patch Changes
+
+- Updated dependencies [e2ce956]
+- Updated dependencies [5e6d47c]
+  - @gb-transit/gtfs-timezone@0.1.0
+  - @gb-transit/gtfs-loader@1.8.0
+
 ## 4.4.0
 
 ### Minor Changes

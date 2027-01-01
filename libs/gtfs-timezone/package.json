@@ -1,6 +1,6 @@
 {
   "name": "@gb-transit/gtfs-timezone",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Change the time zone a GTFS feed's times are written in",
   "license": "GPL-3.0",
   "repository": {
