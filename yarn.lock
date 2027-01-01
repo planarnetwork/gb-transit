@@ -939,7 +939,7 @@ __metadata:
   dependencies:
     "@gb-transit/gtfs-schema": "workspace:^"
     memoized-class-decorator: "npm:1.6.1"
-    proj4: "npm:2.22.0"
+    proj4: "npm:2.23.1"
     temporal-polyfill: "npm:1.0.9"
     typescript: "npm:7.1.2"
   languageName: unknown
@@ -2731,7 +2731,7 @@ __metadata:
     mysql2: "npm:3.27.0"
     pg: "npm:8.23.1"
     pg-cursor: "npm:2.22.1"
-    proj4: "npm:2.22.0"
+    proj4: "npm:2.23.1"
     temporal-polyfill: "npm:1.0.9"
     typescript: "npm:7.1.2"
   peerDependencies:
@@ -3908,18 +3908,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proj4@npm:2.22.0":
-  version: 2.22.0
-  resolution: "proj4@npm:2.22.0"
+"proj4@npm:2.23.1":
+  version: 2.23.1
+  resolution: "proj4@npm:2.23.1"
   dependencies:
     mgrs: "npm:1.0.0"
-    wkt-parser: "npm:^1.5.5"
+    wkt-parser: "npm:^1.10.0"
   peerDependencies:
     geotiff: "*"
   peerDependenciesMeta:
     geotiff:
       optional: true
-  checksum: 10c0/11452d48cda44ff6011e7af9879b4881d7010c7be763785c319819362bb13ffed986174f72cf540c8e3854691f573fcb7fe95d8a5cec3dddd2091f6f92e307a9
+  checksum: 10c0/18274d3633bb781a7c8a7e9425e8b891f88917cfa26449bedb6e4f74a9049f1c0fbd8573d141cb6cfc14cf0b81665ed434640f485653764749e04db0a33f347f
   languageName: node
   linkType: hard
 
@@ -4509,7 +4509,7 @@ __metadata:
     adm-zip: "npm:0.7.2"
     date-holidays: "npm:^4.0.0"
     fflate: "npm:^0.8.3"
-    proj4: "npm:2.22.0"
+    proj4: "npm:2.23.1"
     typescript: "npm:7.1.2"
     xml2js: "npm:^0.6.2"
   bin:
@@ -5221,7 +5221,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"wkt-parser@npm:^1.5.5":
+"wkt-parser@npm:^1.10.0":
   version: 1.10.0
   resolution: "wkt-parser@npm:1.10.0"
   checksum: 10c0/6b9e3e73bae1a90f65992243537029fab33eb125ca4929e8cb67c8df79d3c9112a76a9812ad2eb860e0bb3934ce1edf22b844b40c1c08665a95ca256549e5e2c
