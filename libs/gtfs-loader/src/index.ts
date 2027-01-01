@@ -20,6 +20,7 @@ export type {
   Trip, TripID, TripLink
 } from "./GTFS.js";
 export { transferModes } from "./TransferMode.js";
+export { isTransferOpen } from "./Transfer.js";
 export { LinkedService, Service } from "./Service.js";
 export type { ServiceCalendar } from "./Service.js";
 export { addDays, daysBetween, getDateNumber, getDayOfWeek } from "./DateUtil.js";

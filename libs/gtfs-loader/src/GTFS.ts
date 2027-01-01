@@ -33,6 +33,8 @@ export interface StopTime {
 /**
  * A walk between two stops, available between the given times.
  *
+ * The dates and days, where given, limit the dates it is available on: see isTransferOpen.
+ *
  * Declares its own origin and destination rather than extending the journey Leg it also satisfies,
  * so that the feed's own types do not depend on the shape results are returned in.
  */
@@ -43,6 +45,12 @@ export interface Transfer {
   startTime: Time;
   endTime: Time;
   mode?: string;
+  /** The first date it is available on */
+  startDate?: DateNumber;
+  /** The last date it is available on */
+  endDate?: DateNumber;
+  /** The days of the week it is available on */
+  days?: Record<DayOfWeek, boolean>;
 }
 
 /**

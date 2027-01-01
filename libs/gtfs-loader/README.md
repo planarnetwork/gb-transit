@@ -59,6 +59,9 @@ const timetable = normalise(feed);
 const line = feed.shapes[feed.trips[0].shapeId!];
 ```
 
+A transfer may be limited to some dates and days of the week, which `isTransferOpen(transfer, date)`
+answers for a date such as `20270109`.
+
 `shapes` is empty for a feed with no `shapes.txt`, and `shapeId` is undefined on a trip that names
 none, so a caller drawing lines has to handle both. The points carry latitude and longitude only —
 a caller needing `shape_dist_traveled` wants `{raw: true}`, which reads every column a file has.

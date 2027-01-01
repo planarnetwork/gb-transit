@@ -50,7 +50,8 @@ export const COLUMNS: Record<EntityType, readonly string[]> = {
   stop_time: ["trip_id", "arrival_time", "departure_time", "stop_id", "pickup_type", "drop_off_type"],
   transfer: [
     "from_stop_id", "to_stop_id", "from_trip_id", "to_trip_id",
-    "transfer_type", "min_transfer_time", "mode", "start_time", "end_time"
+    "transfer_type", "min_transfer_time", "mode", "start_time", "end_time", "start_date", "end_date",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"
   ],
   feed_info: ["feed_start_date", "feed_end_date", "feed_version"],
   stop: [

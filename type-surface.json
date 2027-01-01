@@ -344,6 +344,7 @@
     "getDateNumber",
     "getDayOfWeek",
     "isCall",
+    "isTransferOpen",
     "linkShapes",
     "linkTrips",
     "loadGTFS",

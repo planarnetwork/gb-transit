@@ -314,6 +314,52 @@ describe("FeedBuilder", () => {
     expect(trip.headsign).to.equal(undefined);
   });
 
+  it("keeps the dates and days of a transfer that has them", () => {
+    const builder = new FeedBuilder();
+
+    builder.add("transfer", {
+      from_stop_id: "A", to_stop_id: "B", start_date: "2026-12-28", end_date: "2026-12-29",
+      monday: "0", tuesday: "0", wednesday: "0", thursday: "0", friday: "0", saturday: "1", sunday: "1"
+    });
+    builder.add("transfer", { from_stop_id: "A", to_stop_id: "B", start_date: "20270101", end_date: "20270131" });
+
+    const [first, second] = builder.build().transfers.A;
+
+    expect(first.startDate).to.equal(20261228);
+    expect(first.endDate).to.equal(20261229);
+    expect(first.days).to.deep.equal({
+      0: true, 1: false, 2: false, 3: false, 4: false, 5: false, 6: true
+    });
+    expect(second.startDate).to.equal(20270101);
+    expect(second.endDate).to.equal(20270131);
+    expect(second.days).to.equal(undefined);
+  });
+
+  it("does not run a transfer on a day left empty where others are given", () => {
+    const builder = new FeedBuilder();
+
+    builder.add("transfer", { from_stop_id: "A", to_stop_id: "B", saturday: "1" });
+
+    expect(builder.build().transfers.A[0].days).to.deep.equal({
+      0: false, 1: false, 2: false, 3: false, 4: false, 5: false, 6: true
+    });
+  });
+
+  it("gives a transfer with no dates or days no limit", () => {
+    const builder = new FeedBuilder();
+
+    builder.add("transfer", { from_stop_id: "A", to_stop_id: "B" });
+
+    expect(builder.build().transfers.A[0]).to.not.have.any.keys("startDate", "endDate", "days");
+  });
+
+  it("refuses a transfer date it cannot read", () => {
+    const builder = new FeedBuilder();
+
+    expect(() => builder.add("transfer", { from_stop_id: "A", to_stop_id: "B", end_date: "tomorrow" }))
+      .to.throw(/transfer date/);
+  });
+
   it("keeps how a transfer is made", () => {
     const builder = new FeedBuilder();
 
