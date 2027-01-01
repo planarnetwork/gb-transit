@@ -21,6 +21,10 @@ export type {
 } from "./GTFS.js";
 export { transferModes } from "./TransferMode.js";
 export { isTransferOpen } from "./Transfer.js";
+export {
+  getTransferHours, isOpenAllDay, lastSetOffTime, setOffTime, walkArrival, walkDeparture
+} from "./TransferHours.js";
+export type { TransferHours } from "./TransferHours.js";
 export { LinkedService, Service } from "./Service.js";
 export type { ServiceCalendar } from "./Service.js";
 export { addDays, daysBetween, getDateNumber, getDayOfWeek } from "./DateUtil.js";
